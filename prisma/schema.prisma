@@ -1,0 +1,57 @@
+// Prisma schema for SentinelAI — National Digital Fraud Intelligence Platform
+// Database: SQLite (file-based, no setup required)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Report {
+  id                String    @id @default(cuid())
+  createdAt         DateTime  @default(now())
+  inputType         String
+  rawInput          String
+  riskLevel         String
+  riskScore         Int
+  scamType          String?
+  matchedPatterns   Json
+  explanation       String
+  recommendedAction String
+  reportedToNCRB    Boolean   @default(false)
+  entities          Entity[]  @relation("ReportEntities")
+  location          GeoPoint?
+}
+
+model Entity {
+  id        String       @id @default(cuid())
+  type      String
+  value     String
+  flagged   Boolean      @default(false)
+  reports   Report[]     @relation("ReportEntities")
+  edgesFrom EntityEdge[] @relation("EdgeFrom")
+  edgesTo   EntityEdge[] @relation("EdgeTo")
+}
+
+model EntityEdge {
+  id       String @id @default(cuid())
+  fromId   String
+  toId     String
+  relation String
+  from     Entity @relation("EdgeFrom", fields: [fromId], references: [id])
+  to       Entity @relation("EdgeTo", fields: [toId], references: [id])
+}
+
+model GeoPoint {
+  id        String @id @default(cuid())
+  reportId  String @unique
+  report    Report @relation(fields: [reportId], references: [id])
+  city      String
+  state     String
+  lat       Float
+  lng       Float
+  crimeType String
+}
