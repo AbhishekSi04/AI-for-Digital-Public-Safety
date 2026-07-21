@@ -21,6 +21,11 @@ const CITIES = [
   { city: "Jaipur", state: "Rajasthan", lat: 26.9124, lng: 75.7873 },
   { city: "Lucknow", state: "Uttar Pradesh", lat: 26.8467, lng: 80.9462 },
   { city: "Ahmedabad", state: "Gujarat", lat: 23.0225, lng: 72.5714 },
+  { city: "Surat", state: "Gujarat", lat: 21.1702, lng: 72.8311 },
+  { city: "Kanpur", state: "Uttar Pradesh", lat: 26.4499, lng: 80.3319 },
+  { city: "Nagpur", state: "Maharashtra", lat: 21.1458, lng: 79.0882 },
+  { city: "Indore", state: "Madhya Pradesh", lat: 22.7196, lng: 75.8577 },
+  { city: "Bhopal", state: "Madhya Pradesh", lat: 23.2599, lng: 77.4126 },
 ];
 
 const SCAM_TYPES = [
@@ -418,8 +423,8 @@ async function main() {
     totalGeoPoints++;
   }
 
-  // Create additional reports to reach 40+ total
-  const extraReportCount = 25;
+  // Create additional reports to reach 100+ total
+  const extraReportCount = 90;
   for (let i = 0; i < extraReportCount; i++) {
     const cityData = CITIES[Math.floor(Math.random() * CITIES.length)];
     const template = reportTemplates[Math.floor(Math.random() * reportTemplates.length)];
@@ -489,10 +494,10 @@ async function main() {
   console.log("═══════════════════════════════════════\n");
 
   // Verify minimum counts
-  if (counts.reports < 40) {
-    console.error("❌ FAIL: Less than 40 reports!");
+  if (counts.reports < 100) {
+    console.error("❌ FAIL: Less than 100 reports!");
   } else {
-    console.log("✅ Reports count OK (≥40)");
+    console.log("✅ Reports count OK (≥100)");
   }
   if (counts.entities < 20) {
     console.error("❌ FAIL: Less than 20 entities!");
