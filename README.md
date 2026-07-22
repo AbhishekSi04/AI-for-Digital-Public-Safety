@@ -30,8 +30,8 @@ graph TD
 
     %% User Layer
     subgraph Users ["User Layer"]
-        Citizen(["👤 Citizen Users"]) ::: user
-        Officer(["👮 Law Enforcement Officers"]) ::: user
+        Citizen(["Citizen Users"]) ::: user
+        Officer(["Law Enforcement Officers"]) ::: user
     end
 
     %% Presentation Layer (Frontend)
