@@ -37,7 +37,6 @@ A restricted dashboard for analysts and cybercrime officers.
 ## 🏗️ Platform Architecture
 
 ![SentinelAI Architecture Diagram](./architecture.png)
-*(Note: Please ensure the image file is named `architecture.png` and placed in the root folder, or drag and drop your image directly into the GitHub editor to automatically upload it!)*
 
 ---
 
